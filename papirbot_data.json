@@ -1,8 +1,23 @@
 {
  "start": 1798780765.3417108,
- "cash": 100.0,
+ "cash": 90.0,
  "start_usd": 100.0,
- "open": {},
+ "open": {
+  "solana:61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump": {
+   "name": "arc",
+   "chain": "solana",
+   "addr": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+   "pair": "J3b6dvheS2Y1cbMtVz5TCWXNegSjJDbUKxdUVDPoqmS7",
+   "cost": 10.0,
+   "units": 331.0553163341997,
+   "entry": 0.02946,
+   "price": 0.02946,
+   "liq0": 2393799.4,
+   "liq": 2393799.4,
+   "value": 9.508728439460358,
+   "opened": 1798795207.2134588
+  }
+ },
  "closed": [],
  "seen": {}
 }
