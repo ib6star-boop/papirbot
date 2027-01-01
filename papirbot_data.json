@@ -1,6 +1,6 @@
 {
  "start": 1798780765.3417108,
- "cash": 90.0,
+ "cash": 80.0,
  "start_usd": 100.0,
  "open": {
   "solana:61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump": {
@@ -11,11 +11,25 @@
    "cost": 10.0,
    "units": 331.0553163341997,
    "entry": 0.02946,
-   "price": 0.02887,
+   "price": 0.02889,
    "liq0": 2393799.4,
-   "liq": 2382416.41,
-   "value": 9.317295482059107,
+   "liq": 2379093.69,
+   "value": 9.32378461697217,
    "opened": 1798795207.2134588
+  },
+  "bsc:0x5384D176485abf7bFA98C97092771c6DB24E7777": {
+   "name": "善绵绵",
+   "chain": "bsc",
+   "addr": "0x5384D176485abf7bFA98C97092771c6DB24E7777",
+   "pair": "0xE783283aDf1c9DDc61cf23EeA4a71b9e43b68f78",
+   "cost": 10.0,
+   "units": 2101.315102600948,
+   "entry": 0.004641,
+   "price": 0.004641,
+   "liq0": 251807.88,
+   "liq": 251807.88,
+   "value": 9.507386716285323,
+   "opened": 1798805410.7874246
   }
  },
  "closed": [],
