@@ -46,6 +46,9 @@ STATE, REPORT = HERE / "papirbot_data.json", HERE / "rapport.html"
 SKIP = {"SOL", "WSOL", "ETH", "WETH", "BNB", "WBNB", "USDC", "USDT", "USD1", "DAI", "BTC", "WBTC", "CBBTC"}
 
 
+LAST = {"checked": 0, "why": {}}  # seneste søgning, vises kun i rapporten
+
+
 def log(text):
     print(f"{datetime.now():%d.%m %H:%M}  {text}", flush=True)
 
@@ -218,13 +221,18 @@ def look_for_buys(s, now):
     s["seen"] = {k: t for k, t in s["seen"].items() if now - t < MAX_DAYS * 86400}
     tokens = [t for t in discover() if key(*t) not in s["open"] and key(*t) not in s["seen"]]
     found, _ = fetch_pairs(tokens)
-    good = []
+    good, why = [], {}
     for k, pairs in found.items():
         p = best(pairs)
-        if p and not reject(p, now):
+        reason = reject(p, now) if p else "ingen kurs"
+        if reason:
+            why[reason] = why.get(reason, 0) + 1
+        else:
             good.append((sub(p, "volume", "h1") / sub(p, "liquidity", "usd"), k, p))
     good.sort(key=lambda g: g[0], reverse=True)
+    LAST.update(checked=len(found), why=why)
     log(f"Søgte: {len(found)} coins tjekket, {len(good)} bestod reglerne")
+    log("Sprunget over: " + (", ".join(f"{w} {n}" for w, n in sorted(why.items(), key=lambda x: -x[1])) or "ingen"))
     for _, k, p in good:
         if len(s["open"]) >= MAX_OPEN or s["cash"] < PER_COIN_USD:
             break
@@ -251,11 +259,13 @@ def report(s, now):
                            f"<td class={color(o['value'] - o['cost'])}>{o['value'] - o['cost']:+.2f}</td><td>{last}</td></tr>")
     opened = "".join(row(o, "Købt " + day(o["opened"])) for o in s["open"].values()) or "<tr><td colspan=3>Ingen lige nu</td></tr>"
     closed = "".join(row(c, e(c["why"]) + "<br>" + day(c["closed"])) for c in reversed(s["closed"][-200:])) or "<tr><td colspan=3>Ingen endnu</td></tr>"
+    skipped = "".join(f"<tr><td>{e(w)}</td><td>{n}</td></tr>" for w, n in sorted(LAST["why"].items(), key=lambda x: -x[1])) or "<tr><td>Ingen</td></tr>"
     write(REPORT, f"""<!DOCTYPE html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="60">
 <title>Papirbot</title><style>:root{{color-scheme:light dark}}body{{font:16px/1.5 system-ui;max-width:850px;margin:auto;padding:20px}}h1{{font-size:44px;margin:0;line-height:1.1}}table{{width:100%;border-collapse:collapse}}td{{padding:10px 6px;border-top:1px solid #8886;vertical-align:top;overflow-wrap:anywhere}}.good{{color:#16905a}}.bad{{color:#e0453e}}small{{opacity:.7}}</style>
 <p>Papirbot · kun legepenge</p><h1 class="{color(diff)}">{diff:+.2f} USD</h1>
 <p>Værdi {t:.2f} USD · kontant {s['cash']:.2f} USD · {wins} af {len(s['closed'])} lukkede handler gav gevinst<br>Startet {day(s['start'])} · opdateret {day(now)}</p>
 <h2>Åbne handler</h2><table>{opened}</table><h2>Lukkede handler</h2><table>{closed}</table>
+<h2>Seneste søgning</h2><p>{LAST["checked"]} coins tjekket. Første regel, hver coin faldt på:</p><table>{skipped}</table>
 <p><small>Tallene er i USD efter anslåede gebyrer og dårligere salgskurser. Rigtige handler kan gå dårligere.</small></p></html>""")
 
 
