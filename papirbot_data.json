@@ -1,6 +1,6 @@
 {
  "start": 1798780765.3417108,
- "cash": 70.0,
+ "cash": 60.0,
  "start_usd": 100.0,
  "open": {
   "solana:61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump": {
@@ -11,10 +11,10 @@
    "cost": 10.0,
    "units": 331.0553163341997,
    "entry": 0.02946,
-   "price": 0.02884,
+   "price": 0.02876,
    "liq0": 2393799.4,
-   "liq": 2380311.89,
-   "value": 9.307561553307009,
+   "liq": 2378584.77,
+   "value": 9.281604533402597,
    "opened": 1798795207.2134588
   },
   "bsc:0x5384D176485abf7bFA98C97092771c6DB24E7777": {
@@ -25,10 +25,10 @@
    "cost": 10.0,
    "units": 2101.315102600948,
    "entry": 0.004641,
-   "price": 0.0045,
+   "price": 0.00449,
    "liq0": 251807.88,
-   "liq": 247969.1,
-   "value": 9.217031232400508,
+   "liq": 247755.88,
+   "value": 9.196438801006538,
    "opened": 1798805410.7874246
   },
   "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
@@ -39,11 +39,25 @@
    "cost": 10.0,
    "units": 93.95854844074664,
    "entry": 0.1038,
-   "price": 0.1038,
+   "price": 0.1064,
    "liq0": 2646699.24,
-   "liq": 2646699.24,
-   "value": 9.508743512636233,
+   "liq": 2682572.35,
+   "value": 9.74817171369873,
    "opened": 1798809037.328286
+  },
+  "solana:ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": {
+   "name": "BOME",
+   "chain": "solana",
+   "addr": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "pair": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+   "cost": 10.0,
+   "units": 21692.50027422053,
+   "entry": 0.0004496,
+   "price": 0.0004496,
+   "liq0": 8709747.85,
+   "liq": 8709747.85,
+   "value": 9.508842831864941,
+   "opened": 1798812446.4769473
   }
  },
  "closed": [],
