@@ -1,6 +1,6 @@
 {
  "start": 1798780765.3417108,
- "cash": 80.0,
+ "cash": 70.0,
  "start_usd": 100.0,
  "open": {
   "solana:61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump": {
@@ -11,10 +11,10 @@
    "cost": 10.0,
    "units": 331.0553163341997,
    "entry": 0.02946,
-   "price": 0.02889,
+   "price": 0.02884,
    "liq0": 2393799.4,
-   "liq": 2379093.69,
-   "value": 9.32378461697217,
+   "liq": 2380311.89,
+   "value": 9.307561553307009,
    "opened": 1798795207.2134588
   },
   "bsc:0x5384D176485abf7bFA98C97092771c6DB24E7777": {
@@ -25,11 +25,25 @@
    "cost": 10.0,
    "units": 2101.315102600948,
    "entry": 0.004641,
-   "price": 0.004641,
+   "price": 0.0045,
    "liq0": 251807.88,
-   "liq": 251807.88,
-   "value": 9.507386716285323,
+   "liq": 247969.1,
+   "value": 9.217031232400508,
    "opened": 1798805410.7874246
+  },
+  "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
+   "name": "USELESS",
+   "chain": "solana",
+   "addr": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "pair": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+   "cost": 10.0,
+   "units": 93.95854844074664,
+   "entry": 0.1038,
+   "price": 0.1038,
+   "liq0": 2646699.24,
+   "liq": 2646699.24,
+   "value": 9.508743512636233,
+   "opened": 1798809037.328286
   }
  },
  "closed": [],
